@@ -207,3 +207,67 @@ Project guidance and feedback: Ziv Chen
 
 Real estate data: OData Israel and Octopus Public
 Information for Everyone
+## PostgreSQL Database Development
+
+The cleaned residential transaction dataset was imported into a PostgreSQL 18 database named `israel_housing`.
+
+### Database Statistics
+
+| Metric | Value |
+|---|---:|
+| Residential transaction records | 299,939 |
+| Cities | 20 |
+| Analysis period | 2015–2023 |
+| Property types | 13 |
+| Database columns | 29 |
+| Database indexes | 11 |
+| Analytical views | 7 |
+| Database table and index storage | 130 MB |
+| Bulk import execution time | 5.60 seconds |
+| Filtered price analysis records | 299,596 |
+| Filtered apartment records | 287,727 |
+
+### Database Architecture
+
+The database preserves the complete cleaned residential dataset, including data quality flags. Analytical SQL views provide filtered and aggregated datasets without modifying the underlying transaction records.
+
+### SQL Scripts
+
+| Script | Description |
+|---|---|
+| `01_create_schema.sql` | Creates the transaction table and database constraints |
+| `02_validate_import.sql` | Validates imported records and data quality |
+| `03_create_indexes.sql` | Creates indexes and updates query planner statistics |
+| `04_create_views.sql` | Creates reusable analytical views |
+| `05_market_analysis.sql` | Performs exploratory real estate market analysis |
+
+### SQL Techniques
+
+- Common Table Expressions (CTEs)
+- Window functions
+- LAG and RANK functions
+- Conditional aggregation
+- Percentile-based median calculations
+- Year-over-year growth calculations
+- Compound annual growth rate calculations
+- Composite and partial indexes
+- Reusable SQL views
+
+### Preliminary Research Findings
+
+- Median residential transaction prices increased by 39.09% between 2015 and 2023 across the combined 20-city dataset.
+- Recorded residential transaction volume declined by 48.51% between 2021 and 2023.
+- Beit Shemesh recorded the highest percentage growth in median prices among the 20 analyzed cities, at 65.09%.
+- Tel Aviv-Yafo recorded the highest median residential transaction price in 2023, at NIS 3.75 million.
+- Removing 343 flagged price outliers reduced the overall average transaction price by 26.74%, while the median declined by only 0.24%.
+- Median apartment prices increased by 40.34%, while median house prices increased by 67.71%.
+
+### Methodological Considerations
+
+The analysis uses nominal transaction prices and does not represent a constant-quality housing price index. Changes in transaction composition, geographic coverage, property characteristics and source reporting may influence the results.
+
+Price outliers are retained in the master dataset but excluded from filtered price statistics. Repeated source identifiers are retained pending further investigation. Price-per-square-meter calculations remain deferred until the source area field is verified.
+
+Hebrew text storage was successfully verified for a sample record using UTF-8 hexadecimal encoding, although Windows terminal rendering remains an issue.
+
+Economic relationships will be investigated in subsequent phases without assuming causality.
