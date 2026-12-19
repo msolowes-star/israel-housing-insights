@@ -695,3 +695,104 @@ Economic data:
 
 - Israel Central Bureau of Statistics
 - Bank of Israel
+
+## Integrated Feature Engineering
+
+**Status: Completed**
+
+The integrated feature engineering framework consolidates
+residential transactions, property characteristics, national
+economic indicators and housing affordability measures.
+
+### Final Feature Master Datasets
+
+| Metric | Residential | Refined Apartments |
+|---|---:|---:|
+| Transactions | 299,939 | 287,146 |
+| Original integrated variables | 57 | 62 |
+| Engineered features | 106 | 106 |
+| Total variables | 163 | 168 |
+| Cities | 20 | 20 |
+| Analysis years | 9 | 9 |
+| Monthly periods | 108 | 108 |
+
+### Engineered Feature Categories
+
+| Category | Features |
+|---|---:|
+| Temporal and calendar | 18 |
+| Nominal and inflation-adjusted prices | 8 |
+| Property structural characteristics | 26 |
+| Geographic and property segmentation | 16 |
+| Economic conditions and policy regimes | 18 |
+| Housing affordability | 20 |
+| **Total** | **106** |
+
+### Feature Engineering Capabilities
+
+- Calendar and cyclical temporal encoding
+- Inflation-adjusted transaction prices
+- Structural property eligibility and validation
+- Geographic and property segmentation
+- Monetary policy regime classification
+- Economic condition classification
+- Hypothetical mortgage repayment simulations
+- Housing affordability indicators
+- Analytical population sensitivity assessment
+- Predictive feature inventory and leakage screening
+- Chronological partition assessment
+- Reproducible Parquet exports
+- SHA-256 file integrity verification
+
+### Quality Assurance
+
+- 14 documented analytical populations
+- 168 unique variables inventoried
+- 106 engineered features documented
+- 166 historical checkpoint datasets verified
+- 9 preliminary predictive feature candidates
+- No additional transactions permanently removed
+- No missing values imputed
+- Original integrated datasets preserved
+
+### Predictive Modeling Safeguards
+
+The analytical feature masters contain descriptive and
+target-derived variables that must not be used as
+unrestricted machine learning inputs.
+
+The proposed chronological evaluation framework is:
+
+- Training: 2015–2021
+- Validation: 2022
+- Final model evaluation: 2023
+
+Predictive feature selection, economic publication timing,
+missing-value treatment and repeated-record assessment
+remain subject to further review.
+
+No predictive features or modeling populations have
+been formally approved, and no models have been trained.
+
+### Primary Outputs
+
+Generated analytical datasets are stored locally under:
+
+`data/processed/integrated_market/features/`
+
+The directory contains:
+
+- Final residential and apartment feature masters
+- Specialized analytical datasets
+- Feature documentation and metadata
+- Validation reports
+- Persistent feature engineering checkpoints
+
+Large generated datasets are excluded from Git version
+control and can be reproduced through the project notebooks.
+
+### Next Stage
+
+Integrated market analysis, including city-level housing
+price trends, transaction activity, economic relationships,
+monetary policy regimes and housing affordability.
