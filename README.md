@@ -1038,3 +1038,143 @@ The descriptive research phase is complete.
 The next stage focuses on predictive housing price modeling
 using chronological training, validation and testing periods,
 with explicit controls against target leakage.
+
+## Machine Learning and Predictive Modeling
+
+The predictive modeling phase evaluates the ability of
+statistical and machine learning models to estimate
+apartment transaction prices using geographic, temporal
+and structural property characteristics.
+
+### Modeling Population
+
+- Original refined apartment population: 287,146
+- Repeated source identifier exclusions: 406
+- Final modeling population: 286,740
+- Cities represented: 20
+- Predictive features: 10
+- Data retention: 99.86%
+
+### Chronological Evaluation Framework
+
+| Population | Period | Transactions |
+|---|---|---:|
+| Training | 2015–2021 | 225,627 |
+| Validation | 2022 | 36,545 |
+| Testing | 2023 | 24,568 |
+
+All preprocessing was fitted exclusively on training
+data. Model selection was based on validation MAE,
+with the 2023 population reserved for final modeling
+evaluation.
+
+### Models Evaluated
+
+1. Historical median baseline
+2. Multiple linear regression
+3. Random forest regression
+4. Histogram gradient boosting regression
+
+### Final Model Performance
+
+| Model | Validation MAE (NIS) | Test MAE (NIS) | Test R² |
+|---|---:|---:|---:|
+| Historical median baseline | 719,642 | 816,391 | 0.2600 |
+| Linear regression | 590,689 | 616,649 | 0.4174 |
+| Random forest | 578,832 | 654,964 | 0.4858 |
+| Histogram gradient boosting | 565,739 | 637,570 | 0.5050 |
+
+Histogram gradient boosting was selected based on
+its superior validation MAE.
+
+Although linear regression achieved the lowest test
+MAE, the original validation-based model selection
+was preserved to maintain methodological integrity.
+
+### Selected Model Results
+
+- Test MAE: NIS 637,570
+- Test RMSE: NIS 1,172,428
+- Test R-squared: 0.5050
+- Test MAPE: 34.27%
+- MAE improvement over historical baseline: 21.90%
+- Predictions within 10% of actual prices: 20.86%
+- Predictions within 20% of actual prices: 47.97%
+- Predictions within 30% of actual prices: 73.11%
+
+### Key Predictive Findings
+
+- City and room count were the dominant predictive
+  features according to permutation importance.
+- Building age was the third most important feature.
+- All four models outperformed or established the
+  historical baseline benchmark, with the three
+  regression models achieving lower test MAE.
+- Linear regression demonstrated the smallest
+  deterioration between validation and test periods.
+- The selected model underestimated transaction
+  prices on average across all 20 cities.
+- Beer Sheva exhibited the lowest absolute prediction
+  error, while Tel Aviv-Yafo exhibited the highest.
+- Modiin-Maccabim-Reut exhibited the lowest mean
+  absolute percentage error.
+- Prediction errors were particularly substantial
+  for apartments priced above NIS 5 million.
+
+### Methodological Limitations
+
+- City-level features do not capture neighborhood
+  or street-level property differences.
+- The unverified candidate property area field
+  was excluded from the primary predictive models.
+- Economic indicators were excluded because
+  historical publication timing and data vintages
+  were not verified.
+- Tree-based models have limited ability to
+  extrapolate future temporal trends.
+- Structural property characteristics contain
+  missing and potentially inaccurate source values.
+- Permutation importance measures predictive
+  contribution rather than causal influence.
+- Sale year was constant within the 2022 permutation
+  importance sample.
+- The historical baseline pools transactions from
+  2015–2021 and may understate recent appreciation.
+- Extensive hyperparameter optimization was not
+  performed.
+- The 2023 period was previously examined
+  descriptively but excluded from model fitting
+  and model selection.
+
+The models demonstrate research-level predictive
+potential but are not sufficiently validated for
+commercial property valuation.
+
+### Machine Learning Outputs
+
+- Four trained model artifacts
+- Selected model recovery verification
+- Chronological modeling datasets
+- Validation and test performance comparisons
+- Transaction-level prediction results
+- Permutation feature importance
+- Geographic and price-segment error analysis
+- Three machine learning visualization dashboards
+- Fourteen Tableau-ready machine learning datasets
+
+### Notebook
+
+`notebooks/05_predictive_modeling.ipynb`
+
+### Visualizations
+
+`dashboards/machine_learning/`
+
+### Project Dataset Inventory
+
+The completed descriptive and predictive research
+provides 77 Tableau-ready datasets across six
+analytical research areas.
+
+Actual Tableau import and interactive dashboard
+testing remain part of the visualization phase.
