@@ -955,3 +955,86 @@ version control.
 Economic Conditions and Housing Transaction Activity.
 
 Machine learning has not yet been performed.
+
+## Economic Conditions and City-Level Housing Affordability
+
+**Status: Completed**
+
+The final descriptive research phase examines relationships
+between economic conditions, observed housing transaction
+activity and geographic housing affordability.
+
+### Economic Activity Findings
+
+- Observed apartment transactions peaked at 47,323 in 2021.
+- Transaction activity declined by 48.02% between 2021 and 2023.
+- All 20 sampled cities experienced declining activity.
+- Fixed non-indexed mortgage rates exhibited a Pearson
+  correlation of -0.4398 with year-over-year transaction growth.
+- CPI-linked mortgage rates exhibited a correlation of -0.4249.
+- Policy interest rates exhibited a correlation of -0.2920.
+- All 20 cities exhibited negative correlations between
+  fixed mortgage rates and transaction growth.
+- Negative interest rate relationships were stronger during
+  the 2022–2023 calendar regime.
+
+### Housing Affordability Findings
+
+| Indicator | 2015 | 2023 |
+|---|---:|---:|
+| Median apartment price | NIS 1,450,000 | NIS 2,030,000 |
+| Estimated monthly mortgage | NIS 4,939 | NIS 8,330 |
+| Estimated down payment | NIS 435,000 | NIS 609,000 |
+| Dual-income mortgage burden | 25.74% | 32.37% |
+| Down payment savings years | 9.42 | 9.86 |
+
+Estimated mortgage payments increased by 68.68%, compared
+with nominal apartment price appreciation of 40%.
+
+Housing financing affordability deteriorated in 19 of the
+20 sampled cities.
+
+In 2023, seven cities exhibited median estimated mortgage
+burdens exceeding 40% of standardized dual gross income.
+
+Beer Sheva exhibited the lowest estimated mortgage burden
+at 13.78%, while Tel Aviv-Yafo exhibited the highest at 59.20%.
+
+### Financing Assumptions
+
+- 70% loan-to-value ratio
+- 30% down payment
+- 25-year mortgage term
+- Fixed non-indexed mortgage interest rates
+- National average gross wages
+- Dual-income benchmark
+- Savings of 20% of gross household income
+
+### Analytical Deliverables
+
+- 22 analytical Parquet datasets
+- 13 additional Tableau CSV datasets
+- Three consolidated research dashboards
+- Consolidated Tableau dataset inventory
+- Descriptive research completion metadata
+
+### Methodological Limitations
+
+- Economic correlations do not establish causality.
+- Observed transactions may not represent the complete market.
+- National economic indicators are shared across cities.
+- City affordability comparisons use national wages rather
+  than actual local household incomes.
+- Mortgage payments are hypothetical financing estimates.
+- Selected lag relationships are exploratory.
+- Official CBS reference-period verification remains pending.
+- Complete manual visualization inspection remains pending.
+- Actual Tableau import testing remains pending.
+
+### Research Status
+
+The descriptive research phase is complete.
+
+The next stage focuses on predictive housing price modeling
+using chronological training, validation and testing periods,
+with explicit controls against target leakage.
