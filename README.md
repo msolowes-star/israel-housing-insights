@@ -796,3 +796,33 @@ control and can be reproduced through the project notebooks.
 Integrated market analysis, including city-level housing
 price trends, transaction activity, economic relationships,
 monetary policy regimes and housing affordability.
+
+### Integrated Market Aggregation — Completed
+
+The integrated market aggregation stage consolidates residential property transactions and national economic indicators into a validated analytical framework covering 20 Israeli cities and five analytical districts between 2015 and 2023.
+
+**Completed deliverables:**
+
+- City-level monthly and annual market datasets
+- Property-type and room-count segmentation
+- District-level and combined 20-city market analysis
+- Integration of national economic indicators
+- Population and sample-size sensitivity analysis
+- National housing index comparisons
+- Twelve research visualizations exported in PNG and PDF formats
+- Ten economically enriched master datasets
+- 122 specialized analytical datasets
+- Ten Tableau-compatible CSV datasets
+- Comprehensive export manifests, variable inventories and recovery metadata
+
+**Validation and reproducibility:**
+
+- 3,027 cumulative project validation checks
+- 142 independently verified analytical exports
+- 132 historical checkpoint datasets audited
+- 38,681 aggregated master observations
+- Zero outstanding validation failures
+
+The aggregation framework preserves direct transaction-level medians, distinguishes nominal and inflation-adjusted prices, and documents the limitations of national economic indicators and simulated mortgage affordability measures.
+
+All findings remain descriptive. No causal inference or machine learning training has been performed at this stage.
