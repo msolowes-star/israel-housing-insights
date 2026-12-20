@@ -826,3 +826,132 @@ The integrated market aggregation stage consolidates residential property transa
 The aggregation framework preserves direct transaction-level medians, distinguishes nominal and inflation-adjusted prices, and documents the limitations of national economic indicators and simulated mortgage affordability measures.
 
 All findings remain descriptive. No causal inference or machine learning training has been performed at this stage.
+
+## Integrated Nominal and Real Housing Price Analysis
+
+**Status: Completed**
+
+The integrated housing price analysis examines nominal and
+inflation-adjusted residential property price trends across
+20 sampled Israeli cities between 2015 and 2023.
+
+The primary analytical population consists of 287,146 refined
+apartment transactions, with additional residential and
+property-specific populations used for sensitivity analysis.
+
+### Research Components
+
+- Historical nominal housing price evolution
+- Inflation-adjusted housing price trends
+- City-level appreciation and price rankings
+- Geographic price convergence and divergence
+- Property-type and room-segment appreciation
+- Matched-population price premium analysis
+- Housing price volatility and historical drawdowns
+- National CBS housing price index benchmarking
+- Executive research synthesis
+- Independent analytical export validation
+
+### Key Research Findings
+
+| Indicator | Result |
+|---|---:|
+| Primary apartment transactions | 287,146 |
+| Cities analyzed | 20 |
+| Research period | 2015–2023 |
+| 2015 nominal median apartment price | NIS 1,450,000 |
+| 2023 nominal median apartment price | NIS 2,030,000 |
+| Nominal apartment appreciation | 40.00% |
+| Real apartment appreciation | 26.40% |
+| Annualized real appreciation | 2.97% |
+| National real housing index appreciation | 37.47% |
+| Four-room apartment real appreciation | 36.68% |
+| Highest city real appreciation: Beit Shemesh | 49.38% |
+| Lowest city real appreciation: Beer Sheva | -11.22% |
+| Cities outperforming national real index | 9 |
+| Observed apartment transaction count change | -25.55% |
+| Annualized sampled real price volatility | 7.59% |
+
+The results indicate increasing geographic price dispersion
+and substantial differences in appreciation across cities
+and property segments.
+
+Four-room apartment price trends demonstrate closer alignment
+with the national housing price index than the broader
+apartment population.
+
+### Analytical Deliverables
+
+| Deliverable | Count |
+|---|---:|
+| Historical analytical checkpoints | 9 |
+| Historical checkpoint datasets | 194 |
+| Final checkpoint datasets | 11 |
+| Master Parquet datasets | 38 |
+| Specialized Parquet datasets | 156 |
+| Tableau CSV datasets | 24 |
+| Total primary analytical exports | 218 |
+| Export variable inventory entries | 3,410 |
+| Tableau serialization entries | 599 |
+| Visualization files | 130 |
+| Documented research findings | 92 |
+| Documented research limitations | 102 |
+| Executive conclusions | 12 |
+| Executive research indicators | 30 |
+
+### Validation and Reproducibility
+
+All 218 primary analytical exports were independently recovered
+and verified against their original historical checkpoint
+sources.
+
+Final validation included:
+
+- SHA-256 file integrity verification
+- Exact Parquet content and schema comparisons
+- Independent CSV serialization verification
+- Missing-value reconciliation
+- Dataset dimension reconciliation
+- Variable inventory reconciliation
+- Historical checkpoint preservation
+- Visualization file integrity verification
+
+Step 143.10 completed 5,225 validation checks with zero
+failures, bringing the cumulative reported project validation
+count to 13,517.
+
+These checks represent software and data integrity assertions,
+not independent statistical hypothesis tests.
+
+### Project Resources
+
+- Notebook: `notebooks/04_integrated_market_analysis.ipynb`
+- Visualizations: `dashboards/integrated_market/price_analysis/`
+- Processed outputs: `data/processed/integrated_market/price_analysis/`
+- Recovery metadata:
+  `data/processed/integrated_market/price_analysis/metadata/price_analysis_project_metadata.json`
+
+Processed datasets are maintained locally and excluded from
+version control.
+
+### Methodological Considerations
+
+- Transaction medians are not quality-adjusted housing indices.
+- Observed transactions do not necessarily represent complete
+  market transaction totals.
+- Real transaction prices are expressed in constant 2015 NIS.
+- Geographic and property comparisons remain subject to
+  sample eligibility requirements.
+- Descriptive relationships do not establish causality.
+- Official CBS reference-period methodology verification
+  remains outstanding.
+- Complete manual visualization inspection remains outstanding.
+- Actual Tableau import and field-type testing remain outstanding.
+- Economic indicator publication timing must be verified before
+  predictive modeling.
+
+### Next Research Stage
+
+Economic Conditions and Housing Transaction Activity.
+
+Machine learning has not yet been performed.
