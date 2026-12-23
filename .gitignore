@@ -240,3 +240,5 @@ data/external/
 # Environment and credentials
 .env
 .venv/
+# Tableau recovery files
+*.twbr

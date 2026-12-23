@@ -1,606 +1,394 @@
+# Israeli Real Estate Market Analysis
 
-# Israel Housing Insights
+**Housing prices, transaction activity, affordability and predictive modeling | 2015–2023**
 
-## Israeli Real Estate Market Analysis
+**Author:** Moshe Soloweszyk  
+**Program:** Developers Institute — Data Analytics Bootcamp
 
-An end-to-end data analytics and machine learning
-project examining residential real estate transactions,
-economic conditions and housing affordability across
-20 major Israeli cities.
+## Project overview
 
-Developed as a Data Analytics Capstone Project at
-Developers Institute.
+How has the Israeli housing market changed, how affordable is housing across different cities, and how accurately can apartment sale prices be estimated from property characteristics?
 
-**Author:** Moshe (Marc) Soloweszyk
+This end-to-end data analytics project integrates residential real estate transactions from 20 Israeli cities with economic indicators from the Israel Central Bureau of Statistics (CBS) and the Bank of Israel (BOI). It combines Python data processing, PostgreSQL and SQL analysis, inflation-adjusted price research, mortgage affordability simulations, chronological machine learning evaluation, and interactive Tableau dashboards.
 
-**Project Status:** In Development
+The primary analytical population covers **287,146 refined apartment transactions** across nine years. Comparisons describe the sampled market, rather than all transactions in Israel.
 
-**Current Phase:** Economic and Residential Market Integration
+**[Explore the interactive Tableau dashboards](https://public.tableau.com/app/profile/moshe.soloweszyk/viz/Israeli_Real_Estate_Market_Analysis/04-MachineLearningAnalysis?publish=yes)** · **[Download the packaged Tableau workbook](dashboards/tableau/Israeli_Real_Estate_Market_Analysis.twbx)** · **[View the analytical notebooks](notebooks/)**
 
----
+## Executive summary
 
-## Project Overview
-
-This project investigates historical residential real
-estate transactions in Israel to identify market trends,
-geographic differences, property-level price patterns,
-housing affordability challenges and relationships
-between housing markets and macroeconomic conditions.
-
-The project combines:
-
-- Data engineering and quality validation
-- Relational database development
-- SQL analytics
-- Exploratory data analysis
-- Economic indicators analysis
-- Mortgage financing simulations
-- Housing affordability modeling
-- Statistical analysis
-- Machine learning
-- Interactive data visualization
-
-The primary analytical period is 2015-2023.
-
-## Research Questions
-
-- How have residential property prices changed over time?
-- Which Israeli cities experienced the greatest price growth?
-- How do housing prices vary across cities and property types?
-- How do property characteristics relate to sale prices?
-- How have inflation, wages and interest rates evolved?
-- How have mortgage financing costs affected modeled affordability?
-- What relationships exist between economic conditions
-  and residential market activity?
-- How accurately can machine learning models predict
-  residential property sale prices?
-
----
-
-## Project Highlights
-
-| Metric | Value |
+| Key indicator | Finding |
 |---|---:|
-| Original transaction records | 712,959 |
-| Cleaned residential records | 299,939 |
-| Cities covered | 20 |
-| Residential property types | 13 |
-| Primary analytical period | 2015-2023 |
-| Monthly economic variables | 92 |
-| Monthly economic observations | 108 |
-| Consolidated economic data files | 97 |
-| Tableau-ready economic datasets | 16 |
-| Economic validation checks passed | 3,055 |
-| Failed economic validation checks | 0 |
+| Raw transaction records examined | 712,959 |
+| Cities analyzed | 20 |
+| Primary refined apartment population | 287,146 |
+| Nominal median apartment price growth, 2015–2023 | **+40.0%** |
+| Inflation-adjusted median price growth, 2015–2023 | **+26.4%** |
+| Observed transaction activity, 2021–2023 | **−48.0%** |
+| Simulated median monthly mortgage payment growth, 2015–2023 | **+68.7%** |
+| Cities with increased simulated mortgage burden | 19 of 20 |
+| Selected model test MAE improvement over historical baseline | **21.9%** |
+| Interactive Tableau dashboards | 4 |
 
----
+The sampled apartment market experienced substantial price growth despite declining transaction activity after 2021. Financing costs rose faster than prices, and affordability deteriorated in nearly every sampled city under consistent mortgage and income assumptions. Machine learning improved on a historical median benchmark, but substantial prediction errors and temporal bias limit its suitability for individual property valuation.
 
-## Key Research Findings
+## Interactive dashboards
 
-### Residential Real Estate Market
+The final Tableau Public workbook contains four dashboards. Use the tabs within the published workbook to navigate between them.
 
-Preliminary SQL analysis identified the following
-patterns across the combined 20-city dataset:
+| Dashboard | Research question |
+|---|---|
+| **01 — Market Overview** | How have housing prices and observed transaction activity evolved over time? |
+| **02 — Geographic Analysis** | Which sampled cities are the most expensive, and which experienced the greatest price growth? |
+| **03 — Economic & Affordability Analysis** | How did financing conditions, prices and wages relate to housing activity and simulated affordability? |
+| **04 — Machine Learning Analysis** | How accurately can apartment sale prices be estimated using available property characteristics? |
 
-- Median residential transaction prices increased
-  by 39.09% between 2015 and 2023.
-- Recorded residential transaction volume declined
-  by 48.51% between 2021 and 2023.
-- Beit Shemesh recorded the highest percentage
-  growth in median residential transaction prices,
-  at 65.09%.
-- Tel Aviv-Yafo recorded the highest median
-  residential transaction price in 2023,
-  at NIS 3.75 million.
-- Median apartment prices increased by 40.34%.
-- Median house prices increased by 67.71%.
-- Removing 343 flagged price outliers reduced
-  the average transaction price by 26.74%,
-  while the median declined by only 0.24%.
+**Interactivity:** In Geographic Analysis, select a city in the median-price chart to filter the corresponding price-growth chart. Clear the selection to return to the full comparison.
 
-These results represent recorded transaction prices
-rather than a constant-quality housing price index.
+- [Open the published interactive workbook](https://public.tableau.com/app/profile/moshe.soloweszyk/viz/Israeli_Real_Estate_Market_Analysis/04-MachineLearningAnalysis?publish=yes)
+- [Packaged Tableau workbook (.twbx)](dashboards/tableau/Israeli_Real_Estate_Market_Analysis.twbx)
 
-### Property Characteristics
+### Additional research visualization
 
-Exploratory analysis examined:
-
-- Residential property types
-- Apartment room counts
-- Four-room apartment price benchmarks
-- Candidate property area measurements
-- Building age
-- Building height
-- Absolute floor position
-- Relative floor position
-- Geographic differences in property premiums
-
-The analysis incorporated stratified comparisons
-by city, transaction year and property characteristics
-to reduce the influence of market composition.
-
-Property area measurements and floor classifications
-remain provisional pending further source verification.
-
-### National Economic Conditions
-
-Between 2015 and 2023:
-
-| Economic indicator | Cumulative growth |
-|---|---:|
-| Nominal housing prices | 52.90% |
-| Real housing prices | 37.47% |
-| Nominal wages | 34.36% |
-| Real wages | 20.79% |
-| Consumer prices | 11.24% |
-
-National housing prices increased substantially
-faster than both nominal and real wages.
-
-The national housing-price-to-wage index reached
-113.88 in 2023, relative to a 2015 baseline of 100.
-
-### Monetary Policy and Mortgage Financing
-
-The Bank of Israel year-end policy interest rate
-increased from 0.10% in 2021 to 4.75% in 2023.
-
-Average fixed non-indexed mortgage rates increased
-from approximately 3.06% to 5.02% over the same period.
-
-The analysis examined:
-
-- Policy and mortgage rate relationships
-- Monthly and annual rate changes
-- Mortgage-policy interest rate spreads
-- Pearson and Spearman correlations
-- Lagged correlations
-- Monetary policy regime sensitivity
-- Alternative mortgage duration scenarios
-- Mortgage borrowing capacity
-
-Observed statistical relationships are interpreted
-as associations rather than causal estimates.
-
-### Housing Affordability
-
-The primary benchmark assumes:
-
-- A NIS 1,500,000 property in 2015
-- A 70% loan-to-value ratio
-- A 25-year mortgage
-- Fixed non-indexed financing
-- Property values adjusted using the national
-  housing price index
-
-| Benchmark measure | 2015 | 2023 |
-|---|---:|---:|
-| Property value | NIS 1,500,000 | NIS 2,293,471 |
-| Required down payment | NIS 450,000 | NIS 688,041 |
-| Monthly mortgage repayment | NIS 5,138 | NIS 9,406 |
-| Repayment relative to one average gross wage | 53.69% | 73.20% |
-
-Modeled monthly mortgage repayments increased
-by 83.06%, substantially exceeding nominal wage
-growth of 34.36%.
-
-The financing-adjusted affordability pressure
-index reached 136.35 in 2023, compared with
-113.88 for the traditional price-to-wage index.
-
-Additional analysis examined:
-
-- Single and multiple income scenarios
-- Down payment savings requirements
-- Alternative loan-to-value ratios
-- Alternative mortgage durations
-- Lifetime financing costs
-- Financing-adjusted affordability indices
-
-### Affordability Decomposition
-
-A Shapley-style decomposition allocated changes
-in modeled mortgage repayment burden across
-property prices, financing rates and wages.
-
-| Factor | Contribution, 2015-2023 |
-|---|---:|
-| Property price changes | +27.09 pp |
-| Financing rate changes | +11.60 pp |
-| Wage changes | -19.17 pp |
-| Net change in repayment burden | +19.52 pp |
-
-Contributions are expressed in percentage points
-of the modeled repayment-to-income ratio.
-
-The decomposition represents mathematical
-attribution within the specified financing model,
-not causal economic estimation.
-
----
-
-## Housing Affordability Executive Dashboard
+The national affordability executive dashboard, developed during the economic indicators phase, provides a complementary analysis of national prices, wages, mortgage costs and financing scenarios.
 
 ![Housing Affordability Executive Dashboard](dashboards/economic_indicators/housing_affordability_executive_dashboard.png)
 
 [View the executive dashboard as a PDF](dashboards/economic_indicators/housing_affordability_executive_dashboard.pdf)
 
-The dashboard summarizes national housing prices,
-wages, mortgage repayments, financing-adjusted
-affordability, alternative income scenarios and
-affordability decomposition.
+## Research objectives
 
----
+1. Establish a reliable historical residential property dataset and reusable analytical pipeline.
+2. Measure nominal and inflation-adjusted apartment price changes.
+3. Compare housing prices, appreciation and affordability across sampled cities and property segments.
+4. Examine transaction activity alongside inflation, wages, interest rates and mortgage financing conditions.
+5. Evaluate price prediction models using chronological data partitions and controls against target leakage.
+6. Communicate findings through interactive dashboards accessible to non-technical users.
 
-## Dataset Overview
+Potential users include prospective homebuyers, real estate professionals, housing-market researchers, policy analysts and data analysts. The project supports historical comparison and research; it is not a personalized financing or property-valuation tool.
 
-### Residential Real Estate Transactions
+## Dataset and data sources
 
-| Metric | Value |
+### Transaction populations
+
+| Processing or analysis stage | Records |
 |---|---:|
 | Original transaction records | 712,959 |
-| Cleaned residential records | 299,939 |
-| Cities covered | 20 |
-| Apartment records | 288,060 |
-| House records | 11,879 |
-| Master dataset columns | 28 |
-| Median recorded sale price | NIS 1,694,000 |
+| Records within the 2015–2023 analytical period | 330,746 |
+| Cleaned residential transactions | 299,939 |
+| Apartments in the cleaned residential dataset | 288,060 |
+| Houses in the cleaned residential dataset | 11,879 |
+| Primary refined apartment population (P03) | 287,146 |
+| Final eligible modeling population | 286,740 |
 
-### Geographic Coverage
+The raw dataset spans a broader period and contains anomalies, including future-dated records. Analysis is restricted to 2015–2023 because coverage after 2023 is incomplete. Different analytical populations are retained for different research questions; the counts are not interchangeable.
 
-The residential transaction dataset covers:
+### Geographic coverage
 
-| City | City |
+| | | | |
+|---|---|---|---|
+| Jerusalem | Tel Aviv-Yafo | Haifa | Beer Sheva |
+| Petah Tikva | Netanya | Ashdod | Rishon LeZion |
+| Ramat Gan | Holon | Ashkelon | Bat Yam |
+| Rehovot | Bnei Brak | Hadera | Beit Shemesh |
+| Herzliya | Modiin-Maccabim-Reut | Kfar Saba | Raanana |
+
+### Economic datasets
+
+| Dataset | Period | Observations | Variables |
+|---|---|---:|---:|
+| Historical monthly | 2014–2023 | 120 | 92 |
+| Analytical monthly | 2015–2023 | 108 | 92 |
+| Historical annual | 2014–2023 | 10 | 46 |
+| Analytical annual | 2015–2023 | 9 | 46 |
+
+The 2014 observations support historical and lagged calculations. The consolidated analytical economic masters had no missing values after their documented preparation and validation.
+
+### Source register
+
+| Source | Data used |
 |---|---|
-| Jerusalem | Tel Aviv-Yafo |
-| Haifa | Beer Sheva |
-| Petah Tikva | Netanya |
-| Ashdod | Rishon LeZion |
-| Ramat Gan | Holon |
-| Ashkelon | Bat Yam |
-| Rehovot | Bnei Brak |
-| Hadera | Beit Shemesh |
-| Herzliya | Modiin-Maccabim-Reut |
-| Kfar Saba | Raanana |
+| [OData Israel — Israeli Real Estate Transactions](https://odata.org.il/he/dataset/nadlan) | City-level residential transaction records, accessed through 20 Excel files; publisher: Octopus Public Information for Everyone |
+| [Israel Central Bureau of Statistics (CBS)](https://www.cbs.gov.il/) | Consumer Price Index (CPI), national housing price index and wage statistics |
+| [Bank of Israel (BOI)](https://www.boi.org.il/) | Policy interest rates, wage series and CPI-linked / non-indexed mortgage rates |
 
-### Consolidated Economic Datasets
+The OData source API metadata indicated a Creative Commons Attribution license. Original provenance, applicable source terms and certain field definitions remain subject to verification. Raw source files and available economic source metadata are maintained locally; users reproducing the project should obtain the data directly and confirm applicable terms.
 
-| Dataset | Rows | Variables |
-|---|---:|---:|
-| Monthly historical, 2014-2023 | 120 | 92 |
-| Monthly analytical, 2015-2023 | 108 | 92 |
-| Annual historical, 2014-2023 | 10 | 46 |
-| Annual analytical, 2015-2023 | 9 | 46 |
+## Analytical workflow
 
-Both analytical economic master datasets contain
-zero missing values.
+| Stage | Approach |
+|---|---|
+| Acquire and inspect | Consolidate 20 Excel files and economic source series; audit dates, types, missing values and outliers |
+| Clean and validate | Standardize column names, map Hebrew geographic labels, classify residential properties, flag data-quality issues and retain original sources |
+| Store and query | Load the residential master into PostgreSQL; develop indexed SQL tables, views and reusable queries |
+| Explore | Analyze transaction activity, apartment characteristics, historical prices, geographic differences and economic indicators |
+| Integrate and engineer | Join national economic series to the transaction data; derive real prices, property features, financing scenarios and geographic aggregations |
+| Model | Apply an explicit predictor allowlist, chronological training/validation/test periods, training-only preprocessing and model comparison |
+| Present | Export analytical datasets; publish four interactive Tableau dashboards and prepare a Demo Day presentation |
 
-Historical observations from 2014 are retained
-for historical comparisons and lagged calculations.
+### PostgreSQL and SQL
 
----
+The cleaned residential master was loaded into a PostgreSQL 18 database named `israel_housing`.
 
-## Data Sources
-
-### Real Estate Transactions
-
-- Source: OData Israel
-- Publisher: Octopus Public Information for Everyone
-- Dataset: Israeli Real Estate Transactions
-- URL: https://odata.org.il/he/dataset/nadlan
-- License: Creative Commons Attribution, as indicated
-  by the source API metadata.
-
-Original data provenance, applicable source terms
-and field definitions remain under review.
-
-### Israel Central Bureau of Statistics (CBS)
-
-- Website: https://www.cbs.gov.il/
-- Consumer Price Index
-- National housing price index
-- Wage statistics distributed through Bank of Israel
-
-### Bank of Israel (BOI)
-
-- Website: https://www.boi.org.il/
-- Daily monetary policy interest rates
-- Average monthly wages
-- CPI-indexed mortgage interest rates
-- Fixed CPI-indexed mortgage interest rates
-- Fixed non-indexed mortgage interest rates
-
-Original economic source files and available
-source metadata are archived locally.
-
----
-
-## Data Cleaning and Validation
-
-The original residential dataset underwent a
-structured validation and cleaning process.
-
-| Processing stage | Records remaining |
-|---|---:|
-| Original dataset | 712,959 |
-| Exact duplicate removal | 712,959 |
-| Date filtering | 330,746 |
-| Residential property filtering | 299,939 |
-| Valid price filtering | 299,939 |
-
-Data preparation included:
-
-- Consolidation of 20 Excel datasets
-- Column standardization
-- Date and numeric type conversion
-- Hebrew-to-English city name mapping
-- Residential property classification
-- Missing value identification
-- Outlier identification
-- Repeated identifier detection
-- Creation of data quality flags
-
-Original source files remain unchanged.
-
-The master dataset preserves flagged observations.
-Subsequent analytical datasets apply additional
-filters appropriate to each research question.
-
----
-
-## PostgreSQL Database Development
-
-The cleaned residential transaction dataset
-was imported into a PostgreSQL 18 database
-named `israel_housing`.
-
-### Database Statistics
-
-| Metric | Value |
+| Database component | Result |
 |---|---:|
 | Residential transaction records | 299,939 |
-| Cities | 20 |
-| Analysis period | 2015-2023 |
 | Property types | 13 |
-| Database columns | 29 |
-| Database indexes | 11 |
+| Table columns | 29 |
+| Indexes | 11 |
 | Analytical views | 7 |
-| Database table and index storage | 130 MB |
-| Bulk import execution time | 5.60 seconds |
-| Filtered SQL price analysis records | 299,596 |
-| Filtered SQL apartment records | 287,727 |
 
-### Database Architecture
+SQL analysis uses common table expressions, window functions, ranking, LAG, conditional aggregation, percentile-based medians, year-over-year changes, compound annual growth rates, and composite/partial indexes. Filtered views leave the underlying data unchanged.
 
-The database preserves the complete cleaned
-residential dataset, including data quality flags.
+### Integrated feature engineering and aggregation
 
-Analytical SQL views provide filtered and
-aggregated datasets without modifying the
-underlying transaction records.
+The final integrated masters contain 163 residential and 168 apartment variables, including 106 engineered features in six categories:
 
-### SQL Scripts
+- Temporal and calendar features
+- Nominal and inflation-adjusted prices
+- Structural property characteristics
+- Geographic and property segmentation
+- Economic conditions and monetary policy regimes
+- Housing affordability
 
-| Script | Description |
-|---|---|
-| `01_create_schema.sql` | Transaction table and constraints |
-| `02_validate_import.sql` | Import and data quality validation |
-| `03_create_indexes.sql` | Index creation and query optimization |
-| `04_create_views.sql` | Reusable analytical views |
-| `05_market_analysis.sql` | Exploratory market analysis |
+Aggregations cover monthly and annual observations for 20 cities, five analytical districts and the combined sampled market. Property type and room-segment comparisons are supported. Direct transaction-level medians are used rather than averaging city medians. Population and sample-size sensitivity checks document how alternative analytical choices affect interpretations.
 
-### SQL Techniques
+The descriptive feature masters contain target-derived and contemporaneous economic fields. They are not unrestricted machine learning inputs.
 
-- Common Table Expressions (CTEs)
-- Window functions
-- LAG and RANK functions
-- Conditional aggregation
-- Percentile-based median calculations
-- Year-over-year growth calculations
-- Compound annual growth rate calculations
-- Composite and partial indexes
-- Reusable SQL views
+## Key research findings
 
----
+### 1. Nominal and real housing price trends
 
-## Analytical Notebooks
+| Indicator (P03 refined apartments) | 2015 | 2023 | Change |
+|---|---:|---:|---:|
+| Nominal median price | NIS 1,450,000 | NIS 2,030,000 | +40.00% |
+| Real median price (constant 2015 NIS) | NIS 1,447,088 | NIS 1,829,096 | +26.40% |
+| Observed transactions | 33,043 | 24,600 | −25.55% |
 
-| Notebook | Description | Status |
-|---|---|---|
-| `01_database_connection.ipynb` | PostgreSQL connectivity and data access | Complete |
-| `02_data_quality_analysis.ipynb` | Data quality and residential market exploratory analysis | Complete |
-| `03_economic_indicators_analysis.ipynb` | Economic indicators, mortgage financing and housing affordability | Complete |
-| `04_integrated_market_analysis.ipynb` | Integrated residential and economic market analysis | Planned |
+The sampled nominal median price increased in each annual observation, while real appreciation was slower after inflation adjustment. Four-room apartments recorded **36.68% real appreciation**, compared with **26.40%** for the broader refined apartment population.
 
-### Economic Analysis Deliverables
+The national CBS benchmark recorded 52.90% nominal and 37.47% real appreciation. Its real growth exceeded the sampled apartment median's growth by 11.07 percentage points. The median-price series and the national housing index have different coverage and methodologies; they should not be treated as equivalent price measures.
 
-| Deliverable | Count |
-|---|---:|
-| Consolidated economic master datasets | 4 |
-| Specialized analytical datasets | 77 |
-| Tableau-ready CSV datasets | 16 |
-| Metadata and audit documentation files | 7 |
-| Total consolidated export files | 104 |
-| Executive dashboard files | 2 |
+### 2. Geographic variation
 
-The economic data architecture includes:
-
-- Parquet analytical datasets
-- Tableau-compatible CSV exports
-- Dataset manifests
-- Variable inventories
-- SHA-256 file checksums
-- Validation reports
-- Project metadata
-- Independent disk-based audit documentation
-
-### Economic Validation Results
-
-| Validation stage | Passed | Failed |
+| Selected city | 2023 median nominal apartment price | Nominal growth, 2015–2023 |
 |---|---:|---:|
-| Monthly economic master | 18 | 0 |
-| Annual economic master | 19 | 0 |
-| Specialized dataset registry | 692 | 0 |
-| Tableau dataset registry | 186 | 0 |
-| Dataset exports | 679 | 0 |
-| Independent disk-based audit | 1,461 | 0 |
-| Total | 3,055 | 0 |
+| Tel Aviv-Yafo | NIS 3,730,000 | +63.6% |
+| Herzliya | NIS 3,195,000 | +55.9% |
+| Beit Shemesh | NIS 2,070,000 | +64.3% |
+| Haifa | NIS 1,300,000 | +27.5% |
+| Beer Sheva | NIS 865,000 | −1.7% |
 
-All 97 economic data files were independently
-reloaded and verified against their recorded
-SHA-256 checksums.
+Tel Aviv-Yafo's 2023 median price was approximately **4.3 times** that of Beer Sheva. Beit Shemesh recorded the highest real appreciation among the sampled cities (49.38%), while Beer Sheva recorded the lowest (−11.22%). Nine cities exceeded the national real-index growth benchmark.
 
----
+### 3. Economic conditions and observed transaction activity
 
-## Data Quality and Analytical Limitations
+- Observed transactions peaked at **47,323 in 2021**, falling to **24,600 in 2023** (−48.02%).
+- All 20 sampled cities recorded lower observed transaction activity in 2023 than in 2021.
+- June had the highest descriptive seasonal activity index; October had the lowest.
+- Negative interest-rate correlations were stronger in the 2022–2023 calendar regime than in 2015–2021.
 
-### Residential Transaction Data
+| Economic indicator | Pearson correlation with monthly year-over-year transaction growth |
+|---|---:|
+| Fixed non-indexed mortgage rate | −0.4398 |
+| CPI-linked mortgage rate | −0.4249 |
+| Monetary policy interest rate | −0.2920 |
 
-- Data coverage after 2023 is incomplete.
-- Future-dated records were identified in the raw data.
-- Extreme transaction prices require investigation.
-- Repeated source identifiers require further validation.
-- The property area field requires official confirmation.
-- Floor and building characteristics contain ambiguities.
-- City-level analysis may obscure neighborhood differences.
-- Recorded transactions may not represent the entire
-  Israeli housing market.
-- Transaction price changes may reflect changes
-  in property composition.
+All 20 sampled cities exhibited negative correlations between fixed non-indexed mortgage rates and year-over-year transaction growth. These are descriptive associations, not estimates of causal effects.
 
-### Economic and Affordability Analysis
+### 4. Housing affordability and mortgage financing
 
-- National indicators do not measure city-specific
-  economic conditions.
-- Average gross wages per employee post are not
-  equivalent to household disposable income.
-- Aggregate mortgage rates do not represent
-  individual mortgage offers.
-- Financing simulations use simplified assumptions.
-- Savings scenarios exclude living expenses,
-  taxes and investment returns.
-- Affordability simulations do not establish
-  individual borrowing eligibility.
-- Statistical associations do not establish causality.
+| Combined-market simulated indicator | 2015 | 2023 |
+|---|---:|---:|
+| Median apartment price | NIS 1,450,000 | NIS 2,030,000 |
+| Estimated monthly mortgage payment | NIS 4,939 | NIS 8,330 |
+| Estimated down payment | NIS 435,000 | NIS 609,000 |
+| Mortgage burden relative to standardized dual gross income | 25.74% | 32.37% |
+| Down payment savings period (years) | 9.42 | 9.86 |
 
-### Predictive Modeling
+Modeled mortgage payments rose **68.68%**, exceeding the 40% nominal median apartment price increase. The dual-income mortgage burden increased by **6.63 percentage points**, and 19 of 20 cities experienced an increase in simulated mortgage burden.
 
-Machine learning models will be evaluated using
-chronological training, validation and test periods.
+In 2023, the lowest simulated burden was in Beer Sheva (13.78%) and the highest in Tel Aviv-Yafo (59.20%). Seven cities exceeded 40% of the standardized dual gross income benchmark.
 
-Economic publication dates, reporting delays and
-historical revisions must be evaluated before
-economic indicators are incorporated into
-predictive models.
+**Simulation assumptions:** 30% down payment, 70% loan-to-value ratio, 25-year mortgage term, fixed non-indexed mortgage rates, two national-average gross wages and savings equal to 20% of gross household income. These are hypothetical financing scenarios, not actual mortgage offers or city-specific household incomes.
 
-Contemporaneous economic observations may not
-have been available on the transaction date.
+A separate national benchmark used a NIS 1.5 million starting property value indexed to the national housing price index. The corresponding modeled mortgage payment increased from NIS 5,138 to NIS 9,406 (+83.06%). A Shapley-style decomposition allocated the change in the modeled repayment-to-income ratio among price, interest rate and wage changes. This is mathematical attribution within a specified simulation, not causal estimation.
 
-Lagged variables alone do not guarantee the
-absence of information leakage.
+## Machine learning and predictive evaluation
 
----
+### Modeling data and predictors
 
-## Technology Stack
+Starting with 287,146 refined apartment transactions, 406 records with repeated source identifiers were excluded, leaving **286,740 eligible modeling records**. The target is the nominal recorded apartment sale price in NIS.
 
-| Technology | Purpose |
+Ten predictors available in the selected modeling dataset were used:
+
+| Numerical | Categorical |
 |---|---|
-| Python | Data processing and analysis |
-| Pandas | Data cleaning and transformation |
-| NumPy | Numerical analysis |
-| PostgreSQL | Relational database |
-| SQL | Analytical queries |
-| SQLAlchemy | Database connectivity |
-| Psycopg2 | PostgreSQL integration |
-| PyArrow | Parquet storage |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Scikit-learn | Machine learning |
-| Jupyter | Interactive analytical notebooks |
-| Tableau | Interactive dashboards |
-| Git and GitHub | Version control |
-| VS Code | Development environment |
+| Sale year | City |
+| Rooms | Property type |
+| Building age | Sale month |
+| Building floors | Floor category |
+| Floor number | Multilevel property flag |
 
----
+Property area was excluded because its source definition had not been verified. Economic indicators were excluded from the predictive models because their historical publication timing and data vintages had not been verified. Target-derived features were excluded by an explicit allowlist.
 
-## Project Structure
+### Chronological evaluation
 
-    israel-housing-insights/
-    |
-    |-- data/
-    |   |-- raw/
-    |   |-- external/
-    |   |-- processed/
-    |       |-- checkpoints/
-    |       |-- economic_indicators/
-    |           |-- master/
-    |           |-- specialized/
-    |           |-- tableau/
-    |           |-- metadata/
-    |
-    |-- scripts/
-    |   |-- 01_inspect_data.py
-    |   |-- 02_audit_data.py
-    |   |-- 03_validate_data.py
-    |   |-- 04_clean_data.py
-    |   |-- 05_load_postgres.py
-    |   |-- 06_restore_checkpoints.py
-    |
-    |-- sql/
-    |   |-- 01_create_schema.sql
-    |   |-- 02_validate_import.sql
-    |   |-- 03_create_indexes.sql
-    |   |-- 04_create_views.sql
-    |   |-- 05_market_analysis.sql
-    |
-    |-- notebooks/
-    |   |-- 01_database_connection.ipynb
-    |   |-- 02_data_quality_analysis.ipynb
-    |   |-- 03_economic_indicators_analysis.ipynb
-    |
-    |-- dashboards/
-    |   |-- economic_indicators/
-    |
-    |-- reports/
-    |-- models/
-    |
-    |-- .env.example
-    |-- requirements.txt
-    |-- .gitignore
-    |-- README.md
+| Partition | Period | Records |
+|---|---|---:|
+| Training | 2015–2021 | 225,627 |
+| Validation | 2022 | 36,545 |
+| Testing | 2023 | 24,568 |
+| **Total** | **2015–2023** | **286,740** |
 
-Raw datasets, processed datasets, external source
-files, local reports, virtual environments and
-database credentials are maintained locally
-and excluded from version control.
+Preprocessing was fitted exclusively on the training data. Model selection used validation mean absolute error (MAE), before test predictions were generated. The 2023 period was previously studied descriptively, but was excluded from model fitting and selection.
 
----
+### Model comparison
 
-## Reproducing the Data Pipeline
+| Model | Validation MAE (NIS) | Test MAE (NIS) | Test R² |
+|---|---:|---:|---:|
+| Historical median baseline | 719,642 | 816,391 | 0.2600 |
+| Linear regression | 590,689 | **616,649** | 0.4174 |
+| Random forest regression | 578,832 | 654,964 | 0.4858 |
+| **Histogram gradient boosting (selected)** | **565,739** | **637,570** | **0.5050** |
 
-### 1. Clone the Repository
+Histogram gradient boosting achieved the lowest 2022 validation MAE and was therefore selected before 2023 test evaluation. Linear regression subsequently achieved the lowest test MAE. The original validation-based selection was preserved rather than selecting a model retrospectively using the test set.
+
+### Selected model: 2023 test results
+
+| Metric | Result |
+|---|---:|
+| Mean absolute error (MAE) | NIS 637,570 |
+| Root mean squared error (RMSE) | NIS 1,172,428 |
+| R² | 0.5050 |
+| Mean absolute percentage error (MAPE) | 34.27% |
+| MAE improvement over historical median baseline | 21.90% |
+| Mean prediction bias (prediction minus actual) | NIS −417,643 |
+| Predictions within 10% of actual price | 20.86% |
+| Predictions within 20% of actual price | 47.97% |
+| Predictions within 30% of actual price | 73.11% |
+
+Permutation importance on the validation sample identified city, room count and building age as the three most influential measured predictors. The selected model underestimated prices on average in all 20 cities, with particularly large absolute errors for apartments priced above NIS 5 million. Tree-based models' limited extrapolation and missing neighborhood-level features remain important limitations.
+
+**The models demonstrate research-level predictive potential but are not sufficiently validated for commercial property appraisal.**
+
+## Quality assurance and research deliverables
+
+The project uses persistent checkpoints, source preservation, reproducible Parquet exports, CSV serialization, schema and observation-key checks, variable inventories, file manifests, SHA-256 checksums and independent disk-based reload verification.
+
+| Milestone | Reported quality assurance and exports |
+|---|---|
+| Consolidated economic indicators | 3,055 checks passed; 97 economic data files reloaded and checksum-verified |
+| Integrated market aggregation | 142 independently verified analytical exports; 132 historical checkpoint datasets audited; 3,027 cumulative validation checks at completion |
+| Nominal and real price research | 218 independently verified primary exports; 5,225 final-stage checks passed; 13,517 cumulative validation checks at Step 143.10 |
+| Economic activity and city affordability | 22 analytical Parquet datasets, 13 additional Tableau CSV exports and three consolidated research dashboards |
+| Predictive modeling | Four model artifacts, chronological evaluation, comparison metrics, permutation importance, geographic and segment-level error analysis |
+| Final Tableau preparation | **77 Tableau-ready datasets across six research areas**; four published interactive dashboards |
+
+Reported validation milestones overlap and should **not** be added together. These checks assess data/software integrity and reproducibility, not independent statistical hypothesis tests or proof of causal findings.
+
+Most generated datasets, model artifacts, source files and local checkpoints are deliberately excluded from version control. The repository contains the analytical code/notebooks and packaged Tableau deliverable; local artifacts are produced by the documented workflows.
+
+## Limitations and future improvements
+
+- **Coverage:** Observed transactions may not represent the complete Israeli housing market. The study is limited to 20 sampled cities and the 2015–2023 reporting window.
+- **Property mix:** Transaction medians are not quality-adjusted housing indices; changes in the types of properties sold can influence comparisons.
+- **Source quality:** Raw data contains extreme prices, repeated identifiers and incomplete or ambiguous structural information. The property area definition needs official confirmation.
+- **Geographic resolution:** City-level characteristics omit neighborhood, street and detailed property differences.
+- **Economic analysis:** National indicators are shared across cities. Correlations and exploratory lag relationships do not establish causality. Official CBS index reference-period methodology remains subject to verification.
+- **Affordability:** Average gross wages do not represent disposable household income; hypothetical mortgage terms exclude individual borrowing eligibility, expenses and taxes.
+- **Prediction:** Model error, systematic underprediction, limited temporal extrapolation and the lack of verified economic publication timing restrict real-world deployment. Extensive hyperparameter optimization and independent future-period validation were not performed.
+
+Future work should prioritize confirmed recent transaction coverage, verified property area and more granular geographic features, a documented real-time economic data availability process, model calibration and testing on a new chronological holdout. A full manual review of the generated research visualization portfolio can complement the existing export checks.
+
+## Project structure
+
+```text
+israel-housing-insights/
+├── data/                         # Local source and generated data
+│   ├── raw/
+│   ├── external/
+│   └── processed/
+│       ├── checkpoints/
+│       ├── economic_indicators/
+│       └── integrated_market/
+├── scripts/                      # Data preparation and checkpoint recovery
+│   ├── 01_inspect_data.py
+│   ├── 02_audit_data.py
+│   ├── 03_validate_data.py
+│   ├── 04_clean_data.py
+│   ├── 05_load_postgres.py
+│   └── 06_restore_checkpoints.py
+├── sql/                          # Database schema, validation, indexes, views
+│   ├── 01_create_schema.sql
+│   ├── 02_validate_import.sql
+│   ├── 03_create_indexes.sql
+│   ├── 04_create_views.sql
+│   └── 05_market_analysis.sql
+├── notebooks/
+│   ├── 01_database_connection.ipynb
+│   ├── 02_data_quality_analysis.ipynb
+│   ├── 03_economic_indicators_analysis.ipynb
+│   ├── 04_integrated_market_analysis.ipynb
+│   └── 05_predictive_modeling.ipynb
+├── dashboards/
+│   ├── economic_indicators/
+│   ├── integrated_market/
+│   ├── machine_learning/
+│   └── tableau/
+│       └── Israeli_Real_Estate_Market_Analysis.twbx
+├── reports/
+├── models/
+├── .env.example
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+The structure includes local-only directories; not every directory or generated artifact will appear in a fresh clone.
+
+### Analytical notebooks
+
+| Notebook | Purpose |
+|---|---|
+| [01_database_connection.ipynb](notebooks/01_database_connection.ipynb) | PostgreSQL connectivity and data access |
+| [02_data_quality_analysis.ipynb](notebooks/02_data_quality_analysis.ipynb) | Data quality and exploratory housing analysis |
+| [03_economic_indicators_analysis.ipynb](notebooks/03_economic_indicators_analysis.ipynb) | Economic indicators, mortgage financing and national affordability research |
+| [04_integrated_market_analysis.ipynb](notebooks/04_integrated_market_analysis.ipynb) | Feature engineering, aggregation, nominal and real prices, geographic research, economic activity and city affordability |
+| [05_predictive_modeling.ipynb](notebooks/05_predictive_modeling.ipynb) | Chronological model preparation, baseline and regression models, final evaluation and interpretation |
+
+## Technology stack
+
+| Category | Tools |
+|---|---|
+| Data analysis and feature engineering | Python, pandas, NumPy |
+| Database and SQL | PostgreSQL, SQLAlchemy, Psycopg2, SQL |
+| Data formats | Excel, CSV, Parquet (PyArrow) |
+| Visualization | Matplotlib, Seaborn, Tableau Public |
+| Machine learning | scikit-learn, Joblib |
+| Development and version control | Jupyter, VS Code, Git, GitHub |
+
+## Reproducing the data pipeline
+
+### 1. Clone the repository and install dependencies
 
 ```bash
 git clone https://github.com/msolowes-star/israel-housing-insights.git
 cd israel-housing-insights
+python -m venv .venv
 ```
 
-### 2. Install Python Dependencies
+Activate the virtual environment using the appropriate command for your operating system, then run:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-A dedicated Python virtual environment is recommended.
+### 2. Obtain the source data
 
-### 3. Acquire Residential Transaction Data
+Download the residential transaction dataset from OData Israel and place the 20 city Excel files in `data/raw/`. Obtain the historical CBS and Bank of Israel economic series using the source acquisition procedures documented in the economic indicators notebook; place external files in the documented local paths.
 
-Download the original datasets from the OData
-Israel source listed above.
-
-Extract the 20 city Excel files into `data/raw/`.
-
-### 4. Run the Data Preparation Pipeline
+### 3. Inspect, audit, validate and clean
 
 ```bash
 python scripts/01_inspect_data.py
@@ -609,572 +397,50 @@ python scripts/03_validate_data.py
 python scripts/04_clean_data.py
 ```
 
-### 5. Configure PostgreSQL
+### 4. Configure PostgreSQL
 
-Create a PostgreSQL database named
-`israel_housing`.
+Create the PostgreSQL database `israel_housing` and a local `.env` using `.env.example` as the configuration template. Do not commit credentials.
 
-Create a local `.env` file using `.env.example`
-as a configuration template.
-
-Execute the database schema creation script.
-
-Load the cleaned residential transaction dataset:
+Execute `sql/01_create_schema.sql` against the database, then load the cleaned data:
 
 ```bash
 python scripts/05_load_postgres.py
 ```
 
-Execute the remaining SQL scripts to validate
-the import, create indexes and analytical views,
-and perform market analysis.
+Execute the remaining SQL scripts in order to validate the import, build indexes and views, and perform exploratory market analysis.
 
-### 6. Run the Analytical Notebooks
+### 5. Execute the notebooks in sequence
 
-Execute the notebooks in sequence:
+Run notebooks 01 through 05 in the order listed above. The notebooks contain the data preparation, transformation, analysis, export and model-evaluation procedures. Checkpoint and recovery metadata support restarting analysis stages without changing source datasets. Run the earlier prerequisite stages if the required checkpoints are absent.
 
-1. `01_database_connection.ipynb`
-2. `02_data_quality_analysis.ipynb`
-3. `03_economic_indicators_analysis.ipynb`
+Some source acquisition steps require manual downloads. Historical data revisions and package versions can affect exact reproduction. A fresh clone does not include the raw data, processed checkpoints or local trained models, and this README does not claim a one-command rebuild.
 
-The economic notebook documents source acquisition,
-economic transformations, mortgage simulations,
-affordability analysis, dataset exports and
-independent validation procedures.
+### 6. Explore the results
 
-External source files must be acquired locally.
+Open the [published Tableau Public workbook](https://public.tableau.com/app/profile/moshe.soloweszyk/viz/Israeli_Real_Estate_Market_Analysis/04-MachineLearningAnalysis?publish=yes) directly in a browser, or open the [packaged workbook](dashboards/tableau/Israeli_Real_Estate_Market_Analysis.twbx) with Tableau. The public workbook is the simplest way to explore the findings without recreating the data pipeline.
 
-Some source acquisition steps require manual
-downloads, and historical source revisions may
-affect exact reproducibility.
+## Project status
 
----
+- [x] Project scope, data acquisition and quality audit
+- [x] Residential data cleaning and PostgreSQL database development
+- [x] SQL exploratory analysis
+- [x] Economic indicators and mortgage affordability research
+- [x] Economic/residential integration and feature engineering
+- [x] Geographic aggregation and nominal/real price research
+- [x] Economic conditions, transaction activity and city-level affordability
+- [x] Predictive modeling, chronological evaluation and interpretation
+- [x] Final interactive Tableau dashboards published
+- [x] Demo Day PowerPoint presentation prepared
 
-## Project Roadmap
-
-- [x] Project scope and research questions
-- [x] Development environment setup
-- [x] Residential data acquisition
-- [x] Initial data inspection
-- [x] Data quality audit
-- [x] Detailed statistical validation
-- [x] Data cleaning and consolidation
-- [x] PostgreSQL database development
-- [x] SQL market analysis
-- [x] Residential exploratory data analysis
-- [x] Economic indicators acquisition
-- [x] National economic analysis
-- [x] Mortgage financing analysis
-- [x] Housing affordability modeling
-- [x] Economic dataset consolidation
-- [x] Independent economic data validation
-- [x] Economic executive dashboard
-- [ ] Economic and residential data integration
-- [ ] Integrated market analysis
-- [ ] Feature engineering
-- [ ] Machine learning model development
-- [ ] Chronological model evaluation
-- [ ] Interactive Tableau dashboards
-- [ ] Final research report
-- [ ] Final project presentation
-
----
+The core analytical and visualization work is complete. Remaining enhancements are identified in the limitations and future improvements section.
 
 ## Acknowledgments
 
-**Developers Institute Data Analytics Bootcamp**
-
+**Developers Institute Data Analytics Bootcamp**  
 Project guidance and feedback: Ziv Chen
 
-Residential transaction data:
+Data sources: OData Israel / Octopus Public Information for Everyone, Israel Central Bureau of Statistics, and Bank of Israel.
 
-- OData Israel
-- Octopus Public Information for Everyone
+---
 
-Economic data:
-
-- Israel Central Bureau of Statistics
-- Bank of Israel
-
-## Integrated Feature Engineering
-
-**Status: Completed**
-
-The integrated feature engineering framework consolidates
-residential transactions, property characteristics, national
-economic indicators and housing affordability measures.
-
-### Final Feature Master Datasets
-
-| Metric | Residential | Refined Apartments |
-|---|---:|---:|
-| Transactions | 299,939 | 287,146 |
-| Original integrated variables | 57 | 62 |
-| Engineered features | 106 | 106 |
-| Total variables | 163 | 168 |
-| Cities | 20 | 20 |
-| Analysis years | 9 | 9 |
-| Monthly periods | 108 | 108 |
-
-### Engineered Feature Categories
-
-| Category | Features |
-|---|---:|
-| Temporal and calendar | 18 |
-| Nominal and inflation-adjusted prices | 8 |
-| Property structural characteristics | 26 |
-| Geographic and property segmentation | 16 |
-| Economic conditions and policy regimes | 18 |
-| Housing affordability | 20 |
-| **Total** | **106** |
-
-### Feature Engineering Capabilities
-
-- Calendar and cyclical temporal encoding
-- Inflation-adjusted transaction prices
-- Structural property eligibility and validation
-- Geographic and property segmentation
-- Monetary policy regime classification
-- Economic condition classification
-- Hypothetical mortgage repayment simulations
-- Housing affordability indicators
-- Analytical population sensitivity assessment
-- Predictive feature inventory and leakage screening
-- Chronological partition assessment
-- Reproducible Parquet exports
-- SHA-256 file integrity verification
-
-### Quality Assurance
-
-- 14 documented analytical populations
-- 168 unique variables inventoried
-- 106 engineered features documented
-- 166 historical checkpoint datasets verified
-- 9 preliminary predictive feature candidates
-- No additional transactions permanently removed
-- No missing values imputed
-- Original integrated datasets preserved
-
-### Predictive Modeling Safeguards
-
-The analytical feature masters contain descriptive and
-target-derived variables that must not be used as
-unrestricted machine learning inputs.
-
-The proposed chronological evaluation framework is:
-
-- Training: 2015–2021
-- Validation: 2022
-- Final model evaluation: 2023
-
-Predictive feature selection, economic publication timing,
-missing-value treatment and repeated-record assessment
-remain subject to further review.
-
-No predictive features or modeling populations have
-been formally approved, and no models have been trained.
-
-### Primary Outputs
-
-Generated analytical datasets are stored locally under:
-
-`data/processed/integrated_market/features/`
-
-The directory contains:
-
-- Final residential and apartment feature masters
-- Specialized analytical datasets
-- Feature documentation and metadata
-- Validation reports
-- Persistent feature engineering checkpoints
-
-Large generated datasets are excluded from Git version
-control and can be reproduced through the project notebooks.
-
-### Next Stage
-
-Integrated market analysis, including city-level housing
-price trends, transaction activity, economic relationships,
-monetary policy regimes and housing affordability.
-
-### Integrated Market Aggregation — Completed
-
-The integrated market aggregation stage consolidates residential property transactions and national economic indicators into a validated analytical framework covering 20 Israeli cities and five analytical districts between 2015 and 2023.
-
-**Completed deliverables:**
-
-- City-level monthly and annual market datasets
-- Property-type and room-count segmentation
-- District-level and combined 20-city market analysis
-- Integration of national economic indicators
-- Population and sample-size sensitivity analysis
-- National housing index comparisons
-- Twelve research visualizations exported in PNG and PDF formats
-- Ten economically enriched master datasets
-- 122 specialized analytical datasets
-- Ten Tableau-compatible CSV datasets
-- Comprehensive export manifests, variable inventories and recovery metadata
-
-**Validation and reproducibility:**
-
-- 3,027 cumulative project validation checks
-- 142 independently verified analytical exports
-- 132 historical checkpoint datasets audited
-- 38,681 aggregated master observations
-- Zero outstanding validation failures
-
-The aggregation framework preserves direct transaction-level medians, distinguishes nominal and inflation-adjusted prices, and documents the limitations of national economic indicators and simulated mortgage affordability measures.
-
-All findings remain descriptive. No causal inference or machine learning training has been performed at this stage.
-
-## Integrated Nominal and Real Housing Price Analysis
-
-**Status: Completed**
-
-The integrated housing price analysis examines nominal and
-inflation-adjusted residential property price trends across
-20 sampled Israeli cities between 2015 and 2023.
-
-The primary analytical population consists of 287,146 refined
-apartment transactions, with additional residential and
-property-specific populations used for sensitivity analysis.
-
-### Research Components
-
-- Historical nominal housing price evolution
-- Inflation-adjusted housing price trends
-- City-level appreciation and price rankings
-- Geographic price convergence and divergence
-- Property-type and room-segment appreciation
-- Matched-population price premium analysis
-- Housing price volatility and historical drawdowns
-- National CBS housing price index benchmarking
-- Executive research synthesis
-- Independent analytical export validation
-
-### Key Research Findings
-
-| Indicator | Result |
-|---|---:|
-| Primary apartment transactions | 287,146 |
-| Cities analyzed | 20 |
-| Research period | 2015–2023 |
-| 2015 nominal median apartment price | NIS 1,450,000 |
-| 2023 nominal median apartment price | NIS 2,030,000 |
-| Nominal apartment appreciation | 40.00% |
-| Real apartment appreciation | 26.40% |
-| Annualized real appreciation | 2.97% |
-| National real housing index appreciation | 37.47% |
-| Four-room apartment real appreciation | 36.68% |
-| Highest city real appreciation: Beit Shemesh | 49.38% |
-| Lowest city real appreciation: Beer Sheva | -11.22% |
-| Cities outperforming national real index | 9 |
-| Observed apartment transaction count change | -25.55% |
-| Annualized sampled real price volatility | 7.59% |
-
-The results indicate increasing geographic price dispersion
-and substantial differences in appreciation across cities
-and property segments.
-
-Four-room apartment price trends demonstrate closer alignment
-with the national housing price index than the broader
-apartment population.
-
-### Analytical Deliverables
-
-| Deliverable | Count |
-|---|---:|
-| Historical analytical checkpoints | 9 |
-| Historical checkpoint datasets | 194 |
-| Final checkpoint datasets | 11 |
-| Master Parquet datasets | 38 |
-| Specialized Parquet datasets | 156 |
-| Tableau CSV datasets | 24 |
-| Total primary analytical exports | 218 |
-| Export variable inventory entries | 3,410 |
-| Tableau serialization entries | 599 |
-| Visualization files | 130 |
-| Documented research findings | 92 |
-| Documented research limitations | 102 |
-| Executive conclusions | 12 |
-| Executive research indicators | 30 |
-
-### Validation and Reproducibility
-
-All 218 primary analytical exports were independently recovered
-and verified against their original historical checkpoint
-sources.
-
-Final validation included:
-
-- SHA-256 file integrity verification
-- Exact Parquet content and schema comparisons
-- Independent CSV serialization verification
-- Missing-value reconciliation
-- Dataset dimension reconciliation
-- Variable inventory reconciliation
-- Historical checkpoint preservation
-- Visualization file integrity verification
-
-Step 143.10 completed 5,225 validation checks with zero
-failures, bringing the cumulative reported project validation
-count to 13,517.
-
-These checks represent software and data integrity assertions,
-not independent statistical hypothesis tests.
-
-### Project Resources
-
-- Notebook: `notebooks/04_integrated_market_analysis.ipynb`
-- Visualizations: `dashboards/integrated_market/price_analysis/`
-- Processed outputs: `data/processed/integrated_market/price_analysis/`
-- Recovery metadata:
-  `data/processed/integrated_market/price_analysis/metadata/price_analysis_project_metadata.json`
-
-Processed datasets are maintained locally and excluded from
-version control.
-
-### Methodological Considerations
-
-- Transaction medians are not quality-adjusted housing indices.
-- Observed transactions do not necessarily represent complete
-  market transaction totals.
-- Real transaction prices are expressed in constant 2015 NIS.
-- Geographic and property comparisons remain subject to
-  sample eligibility requirements.
-- Descriptive relationships do not establish causality.
-- Official CBS reference-period methodology verification
-  remains outstanding.
-- Complete manual visualization inspection remains outstanding.
-- Actual Tableau import and field-type testing remain outstanding.
-- Economic indicator publication timing must be verified before
-  predictive modeling.
-
-### Next Research Stage
-
-Economic Conditions and Housing Transaction Activity.
-
-Machine learning has not yet been performed.
-
-## Economic Conditions and City-Level Housing Affordability
-
-**Status: Completed**
-
-The final descriptive research phase examines relationships
-between economic conditions, observed housing transaction
-activity and geographic housing affordability.
-
-### Economic Activity Findings
-
-- Observed apartment transactions peaked at 47,323 in 2021.
-- Transaction activity declined by 48.02% between 2021 and 2023.
-- All 20 sampled cities experienced declining activity.
-- Fixed non-indexed mortgage rates exhibited a Pearson
-  correlation of -0.4398 with year-over-year transaction growth.
-- CPI-linked mortgage rates exhibited a correlation of -0.4249.
-- Policy interest rates exhibited a correlation of -0.2920.
-- All 20 cities exhibited negative correlations between
-  fixed mortgage rates and transaction growth.
-- Negative interest rate relationships were stronger during
-  the 2022–2023 calendar regime.
-
-### Housing Affordability Findings
-
-| Indicator | 2015 | 2023 |
-|---|---:|---:|
-| Median apartment price | NIS 1,450,000 | NIS 2,030,000 |
-| Estimated monthly mortgage | NIS 4,939 | NIS 8,330 |
-| Estimated down payment | NIS 435,000 | NIS 609,000 |
-| Dual-income mortgage burden | 25.74% | 32.37% |
-| Down payment savings years | 9.42 | 9.86 |
-
-Estimated mortgage payments increased by 68.68%, compared
-with nominal apartment price appreciation of 40%.
-
-Housing financing affordability deteriorated in 19 of the
-20 sampled cities.
-
-In 2023, seven cities exhibited median estimated mortgage
-burdens exceeding 40% of standardized dual gross income.
-
-Beer Sheva exhibited the lowest estimated mortgage burden
-at 13.78%, while Tel Aviv-Yafo exhibited the highest at 59.20%.
-
-### Financing Assumptions
-
-- 70% loan-to-value ratio
-- 30% down payment
-- 25-year mortgage term
-- Fixed non-indexed mortgage interest rates
-- National average gross wages
-- Dual-income benchmark
-- Savings of 20% of gross household income
-
-### Analytical Deliverables
-
-- 22 analytical Parquet datasets
-- 13 additional Tableau CSV datasets
-- Three consolidated research dashboards
-- Consolidated Tableau dataset inventory
-- Descriptive research completion metadata
-
-### Methodological Limitations
-
-- Economic correlations do not establish causality.
-- Observed transactions may not represent the complete market.
-- National economic indicators are shared across cities.
-- City affordability comparisons use national wages rather
-  than actual local household incomes.
-- Mortgage payments are hypothetical financing estimates.
-- Selected lag relationships are exploratory.
-- Official CBS reference-period verification remains pending.
-- Complete manual visualization inspection remains pending.
-- Actual Tableau import testing remains pending.
-
-### Research Status
-
-The descriptive research phase is complete.
-
-The next stage focuses on predictive housing price modeling
-using chronological training, validation and testing periods,
-with explicit controls against target leakage.
-
-## Machine Learning and Predictive Modeling
-
-The predictive modeling phase evaluates the ability of
-statistical and machine learning models to estimate
-apartment transaction prices using geographic, temporal
-and structural property characteristics.
-
-### Modeling Population
-
-- Original refined apartment population: 287,146
-- Repeated source identifier exclusions: 406
-- Final modeling population: 286,740
-- Cities represented: 20
-- Predictive features: 10
-- Data retention: 99.86%
-
-### Chronological Evaluation Framework
-
-| Population | Period | Transactions |
-|---|---|---:|
-| Training | 2015–2021 | 225,627 |
-| Validation | 2022 | 36,545 |
-| Testing | 2023 | 24,568 |
-
-All preprocessing was fitted exclusively on training
-data. Model selection was based on validation MAE,
-with the 2023 population reserved for final modeling
-evaluation.
-
-### Models Evaluated
-
-1. Historical median baseline
-2. Multiple linear regression
-3. Random forest regression
-4. Histogram gradient boosting regression
-
-### Final Model Performance
-
-| Model | Validation MAE (NIS) | Test MAE (NIS) | Test R² |
-|---|---:|---:|---:|
-| Historical median baseline | 719,642 | 816,391 | 0.2600 |
-| Linear regression | 590,689 | 616,649 | 0.4174 |
-| Random forest | 578,832 | 654,964 | 0.4858 |
-| Histogram gradient boosting | 565,739 | 637,570 | 0.5050 |
-
-Histogram gradient boosting was selected based on
-its superior validation MAE.
-
-Although linear regression achieved the lowest test
-MAE, the original validation-based model selection
-was preserved to maintain methodological integrity.
-
-### Selected Model Results
-
-- Test MAE: NIS 637,570
-- Test RMSE: NIS 1,172,428
-- Test R-squared: 0.5050
-- Test MAPE: 34.27%
-- MAE improvement over historical baseline: 21.90%
-- Predictions within 10% of actual prices: 20.86%
-- Predictions within 20% of actual prices: 47.97%
-- Predictions within 30% of actual prices: 73.11%
-
-### Key Predictive Findings
-
-- City and room count were the dominant predictive
-  features according to permutation importance.
-- Building age was the third most important feature.
-- All four models outperformed or established the
-  historical baseline benchmark, with the three
-  regression models achieving lower test MAE.
-- Linear regression demonstrated the smallest
-  deterioration between validation and test periods.
-- The selected model underestimated transaction
-  prices on average across all 20 cities.
-- Beer Sheva exhibited the lowest absolute prediction
-  error, while Tel Aviv-Yafo exhibited the highest.
-- Modiin-Maccabim-Reut exhibited the lowest mean
-  absolute percentage error.
-- Prediction errors were particularly substantial
-  for apartments priced above NIS 5 million.
-
-### Methodological Limitations
-
-- City-level features do not capture neighborhood
-  or street-level property differences.
-- The unverified candidate property area field
-  was excluded from the primary predictive models.
-- Economic indicators were excluded because
-  historical publication timing and data vintages
-  were not verified.
-- Tree-based models have limited ability to
-  extrapolate future temporal trends.
-- Structural property characteristics contain
-  missing and potentially inaccurate source values.
-- Permutation importance measures predictive
-  contribution rather than causal influence.
-- Sale year was constant within the 2022 permutation
-  importance sample.
-- The historical baseline pools transactions from
-  2015–2021 and may understate recent appreciation.
-- Extensive hyperparameter optimization was not
-  performed.
-- The 2023 period was previously examined
-  descriptively but excluded from model fitting
-  and model selection.
-
-The models demonstrate research-level predictive
-potential but are not sufficiently validated for
-commercial property valuation.
-
-### Machine Learning Outputs
-
-- Four trained model artifacts
-- Selected model recovery verification
-- Chronological modeling datasets
-- Validation and test performance comparisons
-- Transaction-level prediction results
-- Permutation feature importance
-- Geographic and price-segment error analysis
-- Three machine learning visualization dashboards
-- Fourteen Tableau-ready machine learning datasets
-
-### Notebook
-
-`notebooks/05_predictive_modeling.ipynb`
-
-### Visualizations
-
-`dashboards/machine_learning/`
-
-### Project Dataset Inventory
-
-The completed descriptive and predictive research
-provides 77 Tableau-ready datasets across six
-analytical research areas.
-
-Actual Tableau import and interactive dashboard
-testing remain part of the visualization phase.
+*This project was developed for educational and portfolio purposes. Findings describe the observed historical sample and specified financing scenarios. Correlations and feature importance do not establish causality, and the predictive models are not intended for production property valuation.*
